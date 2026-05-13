@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — dark-first, with light variants for next-themes "light".
+   Inspired by the OnChain ID frontend's OKLch palette.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --background: 226 30% 6%;          /* near-black blue */
+  --foreground: 210 40% 96%;
+  --surface: 224 32% 9%;             /* card bg */
+  --surface-2: 224 30% 12%;          /* raised */
+  --border: 224 24% 18%;
+  --muted: 215 20% 60%;
+  --muted-fg: 215 18% 70%;
+
+  /* Accents — Celo green */
+  --primary: 142 71% 45%;            /* #22c55e */
+  --primary-fg: 220 40% 6%;
+  --primary-soft: 142 75% 35%;
+
+  /* Semantic */
+  --success: 142 71% 45%;
+  --warning: 38 92% 55%;
+  --danger: 0 78% 60%;
+
+  /* Type scale */
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-surface: hsl(var(--surface));
+  --color-surface-2: hsl(var(--surface-2));
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-fg));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-fg));
+  --color-primary-soft: hsl(var(--primary-soft));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-danger: hsl(var(--danger));
+  --radius: var(--radius);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+body {
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle ambient gradient for the landing hero — used by HeroLanding */
+.hero-gradient {
+  background:
+    radial-gradient(80% 60% at 50% 0%, hsl(var(--primary) / 0.18) 0%, transparent 60%),
+    radial-gradient(60% 50% at 80% 100%, hsl(var(--primary) / 0.12) 0%, transparent 70%),
+    hsl(var(--background));
+}
+
+/* Reown's web component button accepts theme variables but we also style its host */
+appkit-button::part(button) {
+  border-radius: var(--radius);
+}

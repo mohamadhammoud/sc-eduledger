@@ -1,0 +1,25 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["dependencies", "lib"]
+solc = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+evm_version = "cancun"
+
+[rpc_endpoints]
+celo_sepolia = "${CELO_SEPOLIA_RPC}"
+
+[etherscan]
+celo_sepolia = { key = "${BLOCKSCOUT_API_KEY}", url = "https://celo-sepolia.blockscout.com/api/", chain = 11142220 }
+
+[soldeer]
+remappings_generate = true
+remappings_regenerate = false
+remappings_version = false
+remappings_prefix = ""
+remappings_location = "txt"
+recursive_deps = false
+
+[dependencies]
+"@openzeppelin-contracts" = "5.4.0"

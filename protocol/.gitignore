@@ -1,0 +1,19 @@
+# Foundry
+cache/
+out/
+broadcast/
+
+# Soldeer (deps are fetched on install, not committed)
+dependencies/
+
+# Environment
+.env
+.env.local
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Coverage
+lcov.info
